@@ -1,0 +1,49 @@
+/* Base custom styles overriding or complementing Tailwind */
+:root {
+  --hero-image: url('https://images.unsplash.com/photo-1526779259212-939e64788e3c?auto=format&fit=crop&w=1600&q=80');
+}
+
+.hero-bg {
+  position: relative;
+  background-image: linear-gradient(rgba(2, 48, 71, 0.75), rgba(2, 48, 71, 0.6)), var(--hero-image);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Mobile menu hidden by default; will be toggled by JS */
+.mobile-menu {
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* Floating CTA menu hidden by scale */
+.floating-cta #floating-menu {
+  will-change: transform;
+}
+.floating-cta #floating-menu.open {
+  transform: scale(1);
+}
+
+/* Notification banner show/hide */
+.notification-banner.hidden {
+  display: none;
+}
+
+/* Typewriter effect for hero title (progressively reveals with CSS) */
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid rgba(255,255,255,0.7);
+  animation: typing 3.5s steps(30, end), blink-caret 0.75s step-end infinite;
+}
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: rgba(255,255,255,0.7) }
+}
