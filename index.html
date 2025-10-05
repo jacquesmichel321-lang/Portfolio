@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Level Up Academy — Elite Trading Challenge</title>
+  <meta name="description" content="Transforme ton capital. Rejoins l'élite du trading avec Level Up Academy." />
+  <meta name="theme-color" content="#0A0F14">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root{
+      --bg:#0A0F14;
+      --card:#111922;
+      --muted:#94A3B8;
+      --text:#F1F5F9;
+      --accent:#10B981;
+      --accent-glow:#34D399;
+      --gold:#F59E0B;
+      --gold-bright:#FBBF24;
+      --cyan:#06B6D4;
+      --cyan-bright:#22D3EE;
+      --purple:#8B5CF6;
+      --pink:#EC4899;
+      --red:#EF4444;
+      --gradient-1: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+      --gradient-2: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+      --gradient-3: linear-gradient(135deg, #06B6D4 0%, #22D3EE 100%);
+      --gradient-hero: linear-gradient(135deg, #10B981 0%, #06B6D4 50%, #8B5CF6 100%);
+      --radius:16px;
+      --maxw:1280px;
+      --header-h:72px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;scroll-behavior:smooth}
+    html{overflow-x:hidden}
+    html{scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
+
+    body{
+      font-family:Inter,system-ui,sans-serif;
+      background:#0A0F14;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16,185,129,0.15), transparent),
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(6,182,212,0.1), transparent);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+    img,svg,video{max-width:100%;height:auto}
+    button{font-family:inherit}
+    .container{max-width:var(--maxw);margin:0 auto;padding-left:20px;padding-right:20px;width:100%}
+
+    /* Focus visible for accessibility */
+    :focus-visible{outline:3px solid rgba(16,185,129,0.6);outline-offset:2px;border-radius:10px}
+
+    /* HEADER */
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(10,15,20,0.8);
+      backdrop-filter:blur(20px) saturate(180%);
+      -webkit-backdrop-filter:blur(20px) saturate(180%);
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      transition:all 0.3s ease;
+      height:var(--header-h);
+      padding-top:env(safe-area-inset-top);
+    }
+
+    header.scrolled{
+      background:rgba(10,15,20,0.95);
+      box-shadow:0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+      gap:20px;
+      height:100%;
+    }
+    .nav > * { min-width: 0; }
+
+    .brand{display:flex;gap:14px;align-items:center;min-width:0}
+
+    .logo{
+      width:56px;height:56px;border-radius:14px;background:var(--gradient-1);
+      display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#0A0F14;
+      box-shadow:0 8px 24px rgba(16,185,129,0.4);position:relative;overflow:hidden;
+    }
+    .logo:before{content:'';position:absolute;inset:0;background:linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);transform:translateX(-100%);transition:transform 0.6s ease}
+    .logo:hover:before{transform:translateX(100%)}
+
+    .brand-text{font-weight:900;font-size:18px;letter-spacing:-0.02em}
+    .brand-subtitle{font-size:12px;color:var(--accent-glow);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+
+    nav ul{display:flex;gap:32px;list-style:none}
+    nav a{color:var(--muted);font-weight:600;font-size:15px;padding:8px 0;position:relative}
+    nav a:after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gradient-1);transition:width 0.3s ease}
+    nav a:hover{color:var(--accent-glow)}
+    nav a:hover:after{width:100%}
+
+    .header-right{display:flex;align-items:center;gap:16px}
+
+    .btn-primary{
+      background:var(--gradient-1);color:#0A0F14;padding:12px 24px;border-radius:12px;border:none;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 24px rgba(16,185,129,0.4);transition:all 0.3s ease;position:relative;overflow:hidden
+    }
+    .btn-primary:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,255,255,0.2), transparent);opacity:0;transition:opacity 0.3s ease}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(16,185,129,0.5)}
+    .btn-primary:hover:before{opacity:1}
+
+    .btn-secondary{
+      background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--text);padding:10px 20px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.3s ease
+    }
+    .btn-secondary:hover{background:rgba(255,255,255,0.1);border-color:rgba(16,185,129,0.3);transform:translateY(-2px)}
+
+    .social-links{display:flex;gap:8px}
+    .social-link{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--muted);background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);transition:all 0.3s ease}
+    .social-link:hover{background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.3);color:var(--accent-glow);transform:translateY(-3px)}
+
+    .mobile-menu-btn{display:none;background:transparent;border:none;color:var(--text);font-size:24px;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center;border-radius:10px;transition:all 0.3s ease}
+    .mobile-menu-btn:hover{background:rgba(255,255,255,0.05);color:var(--accent-glow)}
+
+    /* HERO */
+    .hero{
+      display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:center;padding:100px 0 80px;position:relative
+    }
+    .hero:before{content:'';position:absolute;top:0;left:-50%;width:200%;height:100%;background:radial-gradient(ellipse 60% 50% at 30% 50%, rgba(16,185,129,0.08), transparent);pointer-events:none;z-index:0}
+    .hero-content{position:relative;z-index:1;min-width:0}
+
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:100px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:var(--accent-glow);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:24px}
+
+    h1{font-size:clamp(28px, 7vw, 64px);font-weight:900;line-height:1.1;letter-spacing:-0.03em;margin-bottom:24px}
+    .gradient-text{background:linear-gradient(135deg, #10B981 0%, #06B6D4 50%, #8B5CF6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    h1, h2, .brand-text, .amount, .pricing-price, .proof-value { overflow-wrap:anywhere; word-break:normal; }
+
+    .lead{font-size:19px;line-height:1.7;color:var(--muted);margin-bottom:32px;max-width:620px}
+
+    .hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:40px}
+
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .stat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;transition:all 0.3s ease;position:relative;overflow:hidden}
+    .stat-card:before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--gradient-1);transform:scaleX(0);transition:transform 0.3s ease}
+    .stat-card:hover{background:rgba(255,255,255,0.05);border-color:rgba(16,185,129,0.2);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+    .stat-card:hover:before{transform:scaleX(1)}
+    .stat-label{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+    .stat-value{font-size:24px;font-weight:900;color:var(--text)}
+
+    .hero-visual{position:relative;z-index:1}
+    .visual-card{background:linear-gradient(180deg, rgba(17,25,34,0.8), rgba(17,25,34,0.4));border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:32px;backdrop-filter:blur(20px);box-shadow:0 24px 64px rgba(0,0,0,0.5);position:relative;overflow:hidden}
+    .visual-card:before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse 80% 50% at 50% 0%, rgba(16,185,129,0.1), transparent);pointer-events:none}
+
+    .visual-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;position:relative;z-index:1}
+    .visual-title{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em}
+    .status-badge{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:100px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);font-size:12px;font-weight:700;color:var(--accent-glow)}
+    .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-glow);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.1)}}
+
+    .amount-display{text-align:center;margin:32px 0;position:relative;z-index:1}
+    .amount{font-size:clamp(28px, 7vw, 56px);font-weight:900;background:var(--gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .amount-label{font-size:14px;color:var(--muted);margin-top:8px;font-weight:600}
+
+    .chart-container{height:160px;background:rgba(0,0,0,0.3);border-radius:16px;margin:24px 0;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.05)}
+    .chart-line{position:absolute;bottom:0;left:0;width:100%;height:85%;background:linear-gradient(180deg, rgba(16,185,129,0.3) 0%, rgba(16,185,129,0.05) 100%);clip-path:polygon(0% 100%, 2% 85%, 5% 88%, 8% 75%, 12% 78%, 15% 65%, 18% 68%, 22% 55%, 25% 58%, 28% 48%, 32% 50%, 35% 40%, 38% 42%, 42% 32%, 45% 35%, 48% 25%, 52% 28%, 55% 18%, 58% 20%, 62% 12%, 65% 14%, 68% 8%, 72% 10%, 75% 5%, 78% 7%, 82% 3%, 85% 5%, 88% 2%, 92% 4%, 95% 1%, 98% 3%, 100% 0%)}
+    .chart-line:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--gradient-1);clip-path:polygon(0% 50%, 2% 35%, 5% 38%, 8% 25%, 12% 28%, 15% 15%, 18% 18%, 22% 8%, 25% 10%, 28% 5%, 32% 7%, 35% 2%, 38% 4%, 42% 1%, 45% 3%, 48% 0%, 52% 2%, 55% 0%, 58% 1%, 62% 0%, 65% 1%, 68% 0%, 72% 1%, 75% 0%, 78% 1%, 82% 0%, 85% 1%, 88% 0%, 92% 1%, 95% 0%, 98% 1%, 100% 0%)}
+
+    .metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;z-index:1}
+    .metric{text-align:center;padding:16px;background:rgba(255,255,255,0.02);border-radius:12px;border:1px solid rgba(255,255,255,0.05);transition:all 0.3s ease}
+    .metric:hover{background:rgba(255,255,255,0.04);transform:translateY(-2px)}
+    .metric-value{font-size:28px;font-weight:900;color:var(--accent-glow)}
+    .metric-label{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600}
+
+    .countdown{display:flex;gap:12px;justify-content:center;margin-top:24px}
+    .countdown-unit{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 20px;min-width:90px;text-align:center;transition:all 0.3s ease}
+    .countdown-unit:hover{background:rgba(16,185,129,0.05);border-color:rgba(16,185,129,0.2);transform:translateY(-4px)}
+    .countdown-number{font-size:32px;font-weight:900;color:var(--accent-glow);line-height:1}
+    .countdown-label{font-size:11px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:0.05em;font-weight:700}
+
+    /* SECTIONS */
+    section{padding:100px 0;position:relative}
+    .section-header{text-align:center;max-width:800px;margin:0 auto 60px}
+    .section-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:100px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:var(--gold-bright);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:16px}
+    h2{font-size:clamp(24px, 5.5vw, 48px);font-weight:900;line-height:1.2;letter-spacing:-0.02em;margin-bottom:20px}
+    .section-description{font-size:18px;color:var(--muted);line-height:1.7}
+
+    .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .feature-card{background:rgba(17,25,34,0.6);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px;transition:all 0.3s ease;position:relative;overflow:hidden}
+    .feature-card:before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse 100% 100% at 50% 0%, rgba(16,185,129,0.08), transparent);opacity:0;transition:opacity 0.3s ease}
+    .feature-card:hover{background:rgba(17,25,34,0.8);border-color:rgba(16,185,129,0.2);transform:translateY(-8px);box-shadow:0 20px 48px rgba(0,0,0,0.4)}
+    .feature-card:hover:before{opacity:1}
+    .feature-icon{width:56px;height:56px;border-radius:14px;background:var(--gradient-1);display:flex;align-items:center;justify-content:center;font-size:24px;color:#0A0F14;margin-bottom:20px;box-shadow:0 8px 24px rgba(16,185,129,0.3)}
+    .feature-title{font-size:22px;font-weight:800;margin-bottom:12px;color:var(--text)}
+    .feature-description{font-size:15px;color:var(--muted);line-height:1.6}
+
+    .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .step-card{background:rgba(17,25,34,0.4);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px;transition:all 0.3s ease;position:relative}
+    .step-card:hover{background:rgba(17,25,34,0.6);border-color:rgba(245,158,11,0.3);transform:translateY(-8px);box-shadow:0 20px 48px rgba(0,0,0,0.4)}
+    .step-number{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--gradient-2);color:#0A0F14;font-size:24px;font-weight:900;margin-bottom:20px;box-shadow:0 8px 24px rgba(245,158,11,0.3)}
+    .step-title{font-size:20px;font-weight:800;margin-bottom:12px;color:var(--text)}
+    .step-description{font-size:15px;color:var(--muted);line-height:1.6}
+
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+    .pricing-card{background:rgba(17,25,34,0.6);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:40px;transition:all 0.3s ease;position:relative}
+    .pricing-card.featured{border:2px solid rgba(16,185,129,0.4);background:rgba(17,25,34,0.8);transform:scale(1.05);box-shadow:0 24px 64px rgba(16,185,129,0.2)}
+    .pricing-card:hover{transform:translateY(-8px);box-shadow:0 24px 64px rgba(0,0,0,0.4)}
+    .pricing-card.featured:hover{transform:scale(1.05) translateY(-8px)}
+    .pricing-badge{position:absolute;top:-12px;right:24px;padding:6px 14px;border-radius:100px;background:var(--gradient-1);color:#0A0F14;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;box-shadow:0 8px 24px rgba(16,185,129,0.4)}
+    .pricing-name{font-size:14px;font-weight:700;color:var(--accent-glow);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px}
+    .pricing-title{font-size:24px;font-weight:900;margin-bottom:12px;color:var(--text)}
+    .pricing-description{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+    .pricing-price{font-size:clamp(28px, 6vw, 48px);font-weight:900;color:var(--text);margin-bottom:24px}
+    .pricing-price small{font-size:18px;color:var(--muted);font-weight:600}
+    .pricing-features{list-style:none;margin-bottom:32px}
+    .pricing-features li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14px;color:var(--muted)}
+    .pricing-features li:before{content:'✓';display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(16,185,129,0.15);color:var(--accent-glow);font-weight:900;font-size:12px;flex-shrink:0}
+
+    .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .proof-card{background:rgba(17,25,34,0.6);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px;text-align:center;transition:all 0.3s ease;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .proof-card:hover{background:rgba(17,25,34,0.8);border-color:rgba(16,185,129,0.2);transform:translateY(-8px);box-shadow:0 20px 48px rgba(0,0,0,0.4)}
+    .proof-value{font-size:32px;font-weight:900;background:var(--gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+    .proof-label{font-size:15px;color:var(--muted);line-height:1.6}
+
+    .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .testimonial-card{background:rgba(17,25,34,0.6);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px;transition:all 0.3s ease;position:relative}
+    .testimonial-card:before{content:'"';position:absolute;top:20px;left:24px;font-size:80px;font-weight:900;color:rgba(16,185,129,0.1);line-height:1}
+    .testimonial-card:hover{background:rgba(17,25,34,0.8);border-color:rgba(16,185,129,0.2);transform:translateY(-8px);box-shadow:0 20px 48px rgba(0,0,0,0.4)}
+    .testimonial-text{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:20px;position:relative;z-index:1}
+    .testimonial-author{font-size:16px;font-weight:800;color:var(--text);margin-bottom:4px}
+    .testimonial-role{font-size:13px;color:var(--accent-glow);font-weight:600}
+
+    .cta-section{background:linear-gradient(135deg, rgba(17,25,34,0.8), rgba(17,25,34,0.4));border:1px solid rgba(16,185,129,0.2);border-radius:32px;padding:60px;text-align:center;position:relative;overflow:hidden}
+    .cta-section:before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(16,185,129,0.15), transparent);pointer-events:none}
+    .cta-content{position:relative;z-index:1;max-width:700px;margin:0 auto}
+    .cta-title{font-size:clamp(24px, 6vw, 42px);font-weight:900;margin-bottom:20px;line-height:1.2}
+    .cta-description{font-size:18px;color:var(--muted);margin-bottom:32px;line-height:1.7}
+    .cta-actions{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap}
+
+    .form-section{background:rgba(17,25,34,0.4);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:48px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;align-items:center}
+    .form-content h3{font-size:32px;font-weight:900;margin-bottom:16px}
+    .form-content p{font-size:16px;color:var(--muted);line-height:1.7}
+    .form-wrapper{width:100%}
+    .form-group{margin-bottom:20px}
+    .form-group label{display:block;font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px}
+    .form-control{width:100%;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:var(--text);font-size:15px;font-family:inherit;transition:all 0.3s ease}
+    .form-control:focus{outline:none;border-color:rgba(16,185,129,0.4);background:rgba(255,255,255,0.05);box-shadow:0 0 0 3px rgba(16,185,129,0.1)}
+    .form-control::placeholder{color:rgba(148,163,184,0.5)}
+    textarea.form-control{resize:vertical;min-height:120px}
+
+    /* FOOTER */
+    footer{padding:60px 0 40px;border-top:1px solid rgba(255,255,255,0.06)}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+    .footer-brand h3{font-size:20px;font-weight:900;margin-bottom:12px}
+    .footer-brand p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+    .footer-title{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--text);margin-bottom:16px}
+    .footer-links{list-style:none}
+    .footer-links li{margin-bottom:12px}
+    .footer-links a{font-size:14px;color:var(--muted);transition:all 0.3s ease}
+    .footer-links a:hover{color:var(--accent-glow);padding-left:4px}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;border-top:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;gap:20px}
+    .footer-copyright{font-size:14px;color:var(--muted)}
+    .scroll-top{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--text);width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease}
+    .scroll-top:hover{background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.3);color:var(--accent-glow);transform:translateY(-4px)}
+
+    /* FLOATING ELEMENTS */
+    .floating-contacts{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;z-index:90}
+    .contact-btn{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 8px 32px rgba(0,0,0,0.4);transition:all 0.3s ease;border:none;cursor:pointer;position:relative;overflow:hidden}
+    .contact-btn:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,255,255,0.2), transparent);opacity:0;transition:opacity 0.3s ease}
+    .contact-btn:hover{transform:translateY(-6px) scale(1.05)}
+    .contact-btn:hover:before{opacity:1}
+    .contact-btn.whatsapp{background:linear-gradient(135deg, #25D366, #128C7E);box-shadow:0 8px 32px rgba(37,211,102,0.4)}
+    .contact-btn.telegram{background:linear-gradient(135deg, #0088cc, #005580);box-shadow:0 8px 32px rgba(0,136,204,0.4)}
+
+    .floating-cta{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:95;background:var(--gradient-1);color:#0A0F14;padding:16px 32px;border-radius:16px;border:none;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 12px 48px rgba(16,185,129,0.4);display:flex;align-items:center;gap:12px;transition:all 0.3s ease;opacity:0;pointer-events:auto}
+    .floating-cta:hover{transform:translateX(-50%) translateY(-4px);box-shadow:0 16px 56px rgba(16,185,129,0.5)}
+    body.menu-open .floating-cta{ display:none; }
+
+    .progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--gradient-1);width:0;z-index:101;transition:width 0.1s ease}
+
+    /* CORRECTIONS RESPONSIVE MOBILE */
+    @media (max-width: 768px) {
+      /* Améliorations générales */
+      :root { --header-h: 64px; }
+      .container { width: 100%; padding: 0 16px; }
+      body.menu-open { overflow: hidden; }
+
+      /* Header amélioré */
+      .nav { padding: 12px 0; gap: 16px; }
+      .logo { width: 44px; height: 44px; font-size: 18px; }
+      .brand-text { font-size: 16px; }
+      .brand-subtitle { font-size: 10px; }
+      .mobile-menu-btn { display: flex; }
+
+      /* Menu mobile amélioré */
+      nav ul {
+        display: none;
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        width: 100%;
+        background: rgba(10, 15, 20, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 16px;
+        gap: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        max-height: calc(100vh - var(--header-h));
+        overflow-y: auto;
+      }
+      nav ul.active { display: flex; }
+      nav a { display: block; padding: 12px 16px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); }
+      nav a:hover { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+
+      /* Header right amélioré */
+      .header-right { gap: 12px; }
+      .header-right .btn-primary { display: none; }
+      .social-links { gap: 6px; }
+      .social-link { width: 36px; height: 36px; font-size: 14px; }
+
+      /* Hero section améliorée */
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 80px 0 40px; text-align: center; }
+      .hero-visual { order: -1; }
+      .eyebrow { font-size: 12px; padding: 6px 12px; margin-bottom: 20px; }
+      h1 { font-size: 36px; line-height: 1.2; margin-bottom: 20px; }
+      .lead { font-size: 16px; margin-bottom: 24px; text-align: center; }
+
+      /* Actions hero améliorées */
+      .hero-actions { flex-direction: column; gap: 12px; margin-bottom: 32px; }
+      .hero-actions button { width: 100%; justify-content: center; }
+
+      /* Stats grid améliorée */
+      .stats-grid { grid-template-columns: 1fr; gap: 12px; }
+      .stat-card { padding: 16px; }
+      .stat-value { font-size: 20px; }
+
+      /* Visual card améliorée */
+      .visual-card { padding: 24px; border-radius: 20px; }
+      .amount { font-size: 42px; }
+      .chart-container { height: 120px; margin: 20px 0; }
+      .metrics-grid { gap: 12px; }
+      .metric { padding: 12px; }
+      .metric-value { font-size: 22px; }
+
+      /* Countdown amélioré */
+      .countdown { flex-wrap: wrap; gap: 8px; justify-content: center; }
+      .countdown-unit { min-width: 70px; padding: 12px 16px; }
+      .countdown-number { font-size: 24px; }
+
+      /* Sections améliorées */
+      section { padding: 60px 0; }
+      .section-header { margin-bottom: 40px; }
+      h2 { font-size: 32px; line-height: 1.3; }
+      .section-description { font-size: 16px; }
+
+      /* Grids améliorées */
+      .features-grid, .steps-grid, .proof-grid, .testimonials-grid { grid-template-columns: 1fr; gap: 20px; }
+      .feature-card, .step-card, .proof-card, .testimonial-card { padding: 24px; }
+      .feature-icon { width: 48px; height: 48px; font-size: 20px; }
+      .feature-title, .step-title { font-size: 18px; }
+
+      /* Pricing amélioré */
+      .pricing-grid { grid-template-columns: 1fr; gap: 20px; }
+      .pricing-card { padding: 24px; }
+      .pricing-card.featured { transform: none; }
+      .pricing-card.featured:hover { transform: translateY(-8px); }
+      .pricing-price { font-size: 36px; }
+
+      /* CTA section améliorée */
+      .cta-section { padding: 40px 24px; border-radius: 24px; }
+      .cta-title { font-size: 28px; }
+      .cta-description { font-size: 16px; }
+      .cta-actions { flex-direction: column; }
+      .cta-actions button { width: 100%; }
+
+      /* Form section améliorée */
+      .form-section { padding: 32px 24px; }
+      .form-grid { grid-template-columns: 1fr; gap: 24px; }
+      .form-content h3 { font-size: 24px; }
+
+      /* Footer amélioré */
+      footer { padding: 40px 0 30px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 16px; }
+
+      /* Éléments flottants améliorés */
+      .floating-contacts { right: 16px; bottom: 80px; }
+      .contact-btn { width: 50px; height: 50px; font-size: 20px; }
+      .floating-cta { left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: calc(100% - 32px); transform: none; padding: 14px 20px; font-size: 14px; border-radius: 14px; }
+      .floating-cta:hover { transform: translateY(-4px); }
+    }
+
+    /* Extra small devices: prioritize header fit */
+    @media (max-width: 400px) {
+      .social-links { display: none; }
+      .brand-text { font-size: 14px; }
+      .logo { width: 40px; height: 40px; font-size: 16px; }
+    }
+
+    /* Corrections pour très petits écrans */
+    @media (max-width: 480px) {
+      .container { width: 100%; padding: 0 12px; }
+      h1 { font-size: 30px; }
+      h2 { font-size: 28px; }
+      .countdown-unit { min-width: 60px; padding: 10px 12px; }
+      .countdown-number { font-size: 20px; }
+      .amount { font-size: 36px; }
+      .feature-card, .step-card, .pricing-card { padding: 20px; }
+    }
+
+    /* Correction spécifique pour l'iPhone */
+    @supports (-webkit-touch-callout: none) {
+      .hero { padding-top: 120px; }
+      .mobile-menu-btn { cursor: pointer; }
+    }
+
+    /* Amélioration de la lisibilité sur mobile */
+    @media (max-width: 768px) {
+      body { font-size: 15px; line-height: 1.5; }
+      .btn-primary, .btn-secondary { padding: 14px 20px; font-size: 15px; border-radius: 10px; }
+      .section-header { margin-bottom: 32px; }
+      .feature-card, .step-card, .proof-card, .testimonial-card { margin-bottom: 0; }
+      .visual-card, .feature-card, .pricing-card { overflow: hidden; }
+    }
+
+    /* Support des gestes tactiles */
+    @media (hover: none) and (pointer: coarse) {
+      .feature-card:hover, .step-card:hover, .pricing-card:hover, .proof-card:hover, .testimonial-card:hover { transform: none; }
+      .btn-primary:hover, .btn-secondary:hover { transform: none; }
+    }
+
+    /* RESPONSIVE EXISTANT POUR 1024px */
+    @media (max-width:1024px){
+      .hero{ grid-template-columns:1fr 400px; gap:48px; padding:80px 0 60px; }
+      h1{font-size:52px}
+      h2{font-size:40px}
+      .features-grid, .pricing-grid, .testimonials-grid{ grid-template-columns:1fr; }
+      .steps-grid, .proof-grid{ grid-template-columns:repeat(2,1fr); }
+      .footer-grid{ grid-template-columns:1fr 1fr; gap:32px; }
+    }
+
+    /* Motion reduction */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Header -->
+  <header id="mainHeader">
+    <div class="container">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">LUA</div>
+          <div>
+            <div class="brand-text">Level Up Academy</div>
+            <div class="brand-subtitle">Elite Trading</div>
+          </div>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <nav>
+          <ul id="mainNav">
+            <li><a href="#about">Mission</a></li>
+            <li><a href="#method">Méthode</a></li>
+            <li><a href="#packs">Packs</a></li>
+            <li><a href="#results">Résultats</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-right">
+          <div class="social-links">
+            <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a class="social-link" href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a class="social-link" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
+              <i class="fab fa-telegram" aria-hidden="true"></i>
+            </a>
+          </div>
+          <button class="btn-primary" onclick="openCTA()">Rejoindre l'Élite</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <i class="fas fa-bolt" aria-hidden="true"></i>
+          Challenge Elite — Places Limitées
+        </div>
+
+        <h1>
+          Maîtrise le trading.<br>
+          <span class="gradient-text">Transforme ton capital.</span>
+        </h1>
+
+        <p class="lead">
+          8 semaines d'entraînement intensif pour passer de trader amateur à professionnel confirmé. Pas de théorie inutile. Uniquement des stratégies éprouvées, un encadrement d'expert et des résultats mesurables.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="openCTA()">
+            <i class="fas fa-rocket" aria-hidden="true"></i>
+            Commencer maintenant
+          </button>
+          <button class="btn-secondary" onclick="scrollToSection('#packs')">
+            Découvrir les packs
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Durée</div>
+            <div class="stat-value">8 semaines</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Objectif ROI</div>
+            <div class="stat-value">×5 minimum</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Places</div>
+            <div class="stat-value">50 restantes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="visual-header">
+            <div class="visual-title">Session Live — Trading Elite</div>
+            <div class="status-badge">
+              <div class="pulse-dot"></div>
+              En direct
+            </div>
+          </div>
+
+          <div class="amount-display">
+            <div class="amount">$12,847</div>
+            <div class="amount-label">Profit journalier • Momentum Strategy</div>
+          </div>
+
+          <div class="chart-container">
+            <div class="chart-line"></div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric">
+              <div class="metric-value">87%</div>
+              <div class="metric-label">Win Rate</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value">3.2</div>
+              <div class="metric-label">Risk/Reward</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value">52</div>
+              <div class="metric-label">Trades/mois</div>
+            </div>
+          </div>
+
+          <div class="countdown" id="countdown">
+            <div class="countdown-unit">
+              <div class="countdown-number" id="days">0</div>
+              <div class="countdown-label">Jours</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-number" id="hours">0</div>
+              <div class="countdown-label">Heures</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-number" id="minutes">0</div>
+              <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-number" id="seconds">0</div>
+              <div class="countdown-label">Secondes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="section-header">
+        <div class="section-tag">
+          <i class="fas fa-star" aria-hidden="true"></i>
+          Notre Mission
+        </div>
+        <h2>Pourquoi ce challenge existe</h2>
+        <p class="section-description">
+          La plupart des formations vendent du rêve sans résultats. Nous proposons l'inverse : un programme d'exécution pure, construit sur des années de trading réel, avec un taux de réussite prouvé. Si tu es prêt à t'investir, nous te donnons les armes pour réussir.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line" aria-hidden="true"></i>
+          </div>
+          <div class="feature-title">Stratégies validées en réel</div>
+          <div class="feature-description">
+            Chaque setup que tu apprendras a été testé sur des milliers de trades. Zéro spéculation, uniquement des méthodes avec edge statistique prouvé.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+          </div>
+          <div class="feature-title">Mentorat d'expert</div>
+          <div class="feature-description">
+            Accès direct à un trader professionnel avec 8+ ans d'expérience. Lives hebdomadaires, feedback personnalisé, correction de tes erreurs en temps réel.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-users" aria-hidden="true"></i>
+          </div>
+          <div class="feature-title">Communauté d'élite</div>
+          <div class="feature-description">
+            Entoure-toi de traders sérieux qui partagent la même vision. Support mutuel, partage de trades, émulation collective vers l'excellence.
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+          </div>
+          <div class="feature-title">Gestion du risque chirurgicale</div>
+          <div class="feature-description">
+            Apprends à protéger ton capital comme un pro. Position sizing, stop-loss dynamiques, gestion émotionnelle : deviens indestructible.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method Section -->
+    <section id="method">
+      <div class="section-header">
+        <div class="section-tag">
+          <i class="fas fa-trophy" aria-hidden="true"></i>
+          La Méthode
+        </div>
+        <h2>Ce que tu vas maîtriser</h2>
+        <p class="section-description">
+          Un programme structuré en 3 piliers fondamentaux pour transformer ton approche du trading et scaler ton capital de manière sécurisée.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-title">Psychologie de guerrier</div>
+          <div class="step-description">
+            Rituels pré-session, contrôle émotionnel avancé, journaling stratégique. Forge un mental d'acier pour performer sous pression.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-title">Exécution impeccable</div>
+          <div class="step-description">
+            Maîtrise 3 setups à haute probabilité. Entrées précises, sorties optimales, gestion de position professionnelle. Répétabilité absolue.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-title">Scaling intelligent</div>
+          <div class="step-description">
+            Apprends à augmenter ton capital progressivement sans risquer le compte. Protocoles stricts, critères de passage, sécurité maximale.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="packs">
+      <div class="section-header">
+        <div class="section-tag">
+          <i class="fas fa-fire" aria-hidden="true"></i>
+          Accès Premium
+        </div>
+        <h2>Choisis ton niveau d'engagement</h2>
+        <p class="section-description">
+          Trois formats adaptés à ton expérience et tes objectifs. Du débutant ambitieux au trader confirmé qui veut passer au niveau supérieur.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-name">Débutant</div>
+          <div class="pricing-title">Pack Alpha</div>
+          <div class="pricing-description">
+            Pour poser des fondations solides et acquérir les bases du trading profitable.
+          </div>
+          <div class="pricing-price">$497<small></small></div>
+          <ul class="pricing-features">
+            <li>Accès formation complète (8 semaines)</li>
+            <li>2 lives coaching/mois</li>
+            <li>Channel communauté privé</li>
+            <li>Support par email</li>
+            <li>Workbook de trading</li>
+          </ul>
+          <button class="btn-primary" onclick="openCTA()">Démarrer Alpha</button>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Recommandé</div>
+          <div class="pricing-name">Intermédiaire</div>
+          <div class="pricing-title">Pack Pro</div>
+          <div class="pricing-description">
+            Le meilleur rapport résultats/investissement. Pour ceux qui veulent vraiment performer.
+          </div>
+          <div class="pricing-price">$997<small></small></div>
+          <ul class="pricing-features">
+            <li>Tout du Pack Alpha</li>
+            <li>8 lives coaching intensifs</li>
+            <li>Stratégies de scaling avancées</li>
+            <li>3 ebooks exclusifs</li>
+            <li>Communauté élite</li>
+            <li>Analyses de trades personnalisées</li>
+          </ul>
+          <button class="btn-primary" onclick="openCTA()">Rejoindre Pro</button>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-name">Expert</div>
+          <div class="pricing-title">Pack VIP</div>
+          <div class="pricing-description">
+            Coaching privé 1:1 pour une transformation accélérée et personnalisée.
+          </div>
+          <div class="pricing-price">Sur devis</div>
+          <ul class="pricing-features">
+            <li>Tout du Pack Pro</li>
+            <li>Sessions privées 1:1</li>
+            <li>Audit complet journal de trading</li>
+            <li>Plan personnalisé sur-mesure</li>
+            <li>Accès prioritaire</li>
+            <li>Support WhatsApp direct</li>
+          </ul>
+          <button class="btn-primary" onclick="openCTA()">Demander un devis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results">
+      <div class="section-header">
+        <div class="section-tag">
+          <i class="fas fa-chart-bar" aria-hidden="true"></i>
+          Résultats Prouvés
+        </div>
+        <h2>Les chiffres parlent</h2>
+        <p class="section-description">
+          Captures réelles, statistiques vérifiées. Voici ce que nos élèves accomplissent avec la méthode Level Up Academy.
+        </p>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="proof-value">$500 → $5,800</div>
+          <div class="proof-label">En 7 semaines — Laura M., Pack Pro</div>
+        </div>
+
+        <div class="proof-card">
+          <div class="proof-value">87% Win Rate</div>
+          <div class="proof-label">Moyenne des élèves sur 30 jours — Setups LUA</div>
+        </div>
+
+        <div class="proof-card">
+          <div class="proof-value">320+ traders</div>
+          <div class="proof-label">Formés depuis 2022 avec résultats positifs</div>
+        </div>
+      </div>
+
+      <div style="margin-top:60px">
+        <div class="section-header">
+          <h2>Ils ont franchi le cap</h2>
+          <p class="section-description">
+            Retours authentiques d'élèves qui ont transformé leur approche du trading.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "J'étais perdu dans la masse d'informations en ligne. Ce challenge m'a donné une méthode claire, répétable et rentable. En 6 semaines j'ai multiplié mon compte par 3.8."
+            </div>
+            <div class="testimonial-author">Hugo Martinez</div>
+            <div class="testimonial-role">Pack Pro • Trading depuis 8 mois</div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "Le mindset et la gestion du risque enseignés ici ont changé ma vie de trader. Je suis passée de constamment perdre à une courbe de profit régulière et saine."
+            </div>
+            <div class="testimonial-author">Sofia Kim</div>
+            <div class="testimonial-role">Pack Alpha • Ex-débutante</div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "Le coaching 1:1 du Pack VIP a identifié mes erreurs cachées en 2 sessions. Correction immédiate, résultats spectaculaires. Investissement rentabilisé en 3 semaines."
+            </div>
+            <div class="testimonial-author">Marc Leroy</div>
+            <div class="testimonial-role">Pack VIP • Trader confirmé</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2 class="cta-title">Prêt à rejoindre l'élite ?</h2>
+        <p class="cta-description">
+          50 places disponibles • Départ le 10 octobre 2025<br>
+          Inscris-toi maintenant et reçois le pack de bienvenue + session d'onboarding offerte.
+        </p>
+        <div class="cta-actions">
+          <button class="btn-primary" onclick="openCTA()" style="padding:16px 32px; font-size:18px">
+            <i class="fas fa-rocket" aria-hidden="true"></i>
+            Réserver ma place maintenant
+          </button>
+          <button class="btn-secondary" onclick="scrollToSection('#contact')">
+            Poser une question
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="section-header">
+        <div class="section-tag">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          Contact
+        </div>
+        <h2>Une question ? Parlons-en</h2>
+        <p class="section-description">
+          Notre équipe répond sous 24h. WhatsApp et Telegram pour une réponse immédiate.
+        </p>
+      </div>
+
+      <div class="form-section">
+        <div class="form-grid">
+          <div class="form-content">
+            <h3>Envoie-nous un message</h3>
+            <p>
+              Besoin d'un devis VIP ? Questions sur le programme ? Notre équipe est là pour t'accompagner dans ton choix.
+            </p>
+            <div style="margin-top:32px">
+              <div style="font-size:14px; color:var(--muted); margin-bottom:12px">
+                <i class="fas fa-envelope" style="margin-right:8px; color:var(--accent-glow)" aria-hidden="true"></i>
+                <strong>Email:</strong> contact@levelupacademy.com
+              </div>
+              <div style="font-size:14px; color:var(--muted); margin-bottom:12px">
+                <i class="fab fa-telegram" style="margin-right:8px; color:var(--accent-glow)" aria-hidden="true"></i>
+                <strong>Telegram:</strong> @LevelUpAcademy
+              </div>
+              <div style="font-size:14px; color:var(--muted)">
+                <i class="fas fa-clock" style="margin-right:8px; color:var(--accent-glow)" aria-hidden="true"></i>
+                <strong>Disponibilité:</strong> Lun-Ven 9h-18h GMT+1
+              </div>
+            </div>
+          </div>
+
+          <div class="form-wrapper">
+            <form id="contactForm" onsubmit="return handleSubmit(event)">
+              <div class="form-group">
+                <label for="name">Nom complet</label>
+                <input type="text" id="name" class="form-control" placeholder="Jean Dupont" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" class="form-control" placeholder="jean@exemple.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Sujet</label>
+                <select id="subject" class="form-control" required>
+                  <option value="">Choisir un sujet</option>
+                  <option value="info">Informations générales</option>
+                  <option value="vip">Devis Pack VIP</option>
+                  <option value="partnership">Partenariat</option>
+                  <option value="other">Autre question</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" class="form-control" placeholder="Décris ta situation et tes objectifs..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width:100%">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                Envoyer le message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Level Up Academy</h3>
+          <p>
+            Transforme ton approche du trading avec des méthodes éprouvées, un mentorat d'expert et une communauté d'élite.
+          </p>
+          <div class="social-links">
+            <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a class="social-link" href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+              <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a class="social-link" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
+              <i class="fab fa-telegram" aria-hidden="true"></i>
+            </a>
+            <a class="social-link" href="https://wa.me/2290143840192" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">Programme</div>
+          <ul class="footer-links">
+            <li><a href="#about">Mission</a></li>
+            <li><a href="#method">Méthode</a></li>
+            <li><a href="#packs">Packs</a></li>
+            <li><a href="#results">Résultats</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Support</div>
+          <ul class="footer-links">
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://wa.me/2290143840192" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="mailto:contact@levelupacademy.com">Email</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Légal</div>
+          <ul class="footer-links">
+            <li><a href="#">Mentions légales</a></li>
+            <li><a href="#">Politique de confidentialité</a></li>
+            <li><a href="#">CGV</a></li>
+            <li><a href="#">Remboursements</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          © <span id="year"></span> Level Up Academy. Tous droits réservés.
+        </div>
+        <button class="scroll-top" onclick="scrollToTop()" aria-label="Retour en haut">
+          <i class="fas fa-arrow-up" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Contacts -->
+  <div class="floating-contacts">
+    <a href="https://wa.me/2290143840192" target="_blank" rel="noopener" class="contact-btn whatsapp" aria-label="WhatsApp">
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+    <a href="https://t.me/" target="_blank" rel="noopener" class="contact-btn telegram" aria-label="Telegram">
+      <i class="fab fa-telegram" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <!-- Floating CTA -->
+  <button class="floating-cta" id="floatingCTA" onclick="openCTA()">
+    <i class="fas fa-bolt" aria-hidden="true"></i>
+    Réserver ma place
+  </button>
+
+  <script>
+    // Configuration
+    const CTA_LINK = 'https://zwwiirsy.mychariow.shop/moneymaker';
+
+    // Utility functions
+    function openCTA() {
+      window.open(CTA_LINK, '_blank', 'noopener');
+    }
+    function scrollToSection(selector) {
+      const element = document.querySelector(selector);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mainNav = document.getElementById('mainNav');
+
+    function setMenu(open) {
+      mainNav.classList.toggle('active', open);
+      document.body.classList.toggle('menu-open', open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenuBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      const icon = mobileMenuBtn.querySelector('i');
+      if (!icon) return;
+      if (open) { icon.classList.remove('fa-bars'); icon.classList.add('fa-times'); }
+      else { icon.classList.add('fa-bars'); icon.classList.remove('fa-times'); }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => setMenu(!mainNav.classList.contains('active')));
+
+    // Close mobile menu on link click
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    // Close on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMenu(false);
+    });
+
+    // Reset menu on resize
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && mainNav.classList.contains('active')) setMenu(false);
+    });
+
+    // Countdown timer
+    function initCountdown() {
+      const targetDate = new Date('2025-10-10T00:00:00').getTime();
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      function update() {
+        const now = new Date().getTime();
+        const distance = Math.max(0, targetDate - now);
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        daysEl.textContent = days;
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+        if (distance === 0) { clearInterval(interval); }
+      }
+      update();
+      const interval = setInterval(update, 1000);
+    }
+    initCountdown();
+
+    // Form submission
+    function handleSubmit(e) {
+      e.preventDefault();
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+      };
+      alert('Message envoyé avec succès! Nous reviendrons vers vous sous 24h ouvrées.');
+      e.target.reset();
+      return false;
+    }
+
+    // Scroll animations and progress bar
+    function onScroll() {
+      const header = document.getElementById('mainHeader');
+      const progressBar = document.getElementById('progressBar');
+      const floatingCTA = document.getElementById('floatingCTA');
+
+      // Header scroll effect
+      if (window.scrollY > 100) { header.classList.add('scrolled'); }
+      else { header.classList.remove('scrolled'); }
+
+      // Progress bar
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollPercent = (scrollTop / (documentHeight - windowHeight)) * 100;
+      progressBar.style.width = Math.min(100, Math.max(0, scrollPercent)) + '%';
+
+      // Show floating CTA after scrolling
+      const shouldShowCTA = window.scrollY > 800 && !document.body.classList.contains('menu-open');
+      floatingCTA.style.opacity = shouldShowCTA ? '1' : '0';
+      floatingCTA.style.pointerEvents = shouldShowCTA ? 'auto' : 'none';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // GSAP Animations (respect reduced motion and missing GSAP)
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const gsapAvailable = typeof window.gsap !== 'undefined';
+
+      if (!gsapAvailable || prefersReduced) {
+        document.querySelectorAll('.hero, section, footer, .countdown, .hero-visual, .eyebrow, h1, .lead, .hero-actions, .stats-grid').forEach(el => {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero animations
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.to('.hero', { opacity: 1, duration: 0.1 })
+        .to('.eyebrow', { opacity: 1, y: 0, duration: 0.6 }, 0.2)
+        .to('h1', { opacity: 1, y: 0, duration: 0.8 }, 0.4)
+        .to('.lead', { opacity: 1, y: 0, duration: 0.8 }, 0.6)
+        .to('.hero-actions', { opacity: 1, y: 0, duration: 0.8 }, 0.8)
+        .to('.stats-grid', { opacity: 1, y: 0, duration: 0.8 }, 1)
+        .to('.hero-visual', { opacity: 1, x: 0, duration: 1 }, 0.6)
+        .to('.countdown', { opacity: 1, y: 0, duration: 0.8 }, 1.2);
+
+      // Section animations
+      gsap.utils.toArray('section').forEach((section) => {
+        if (!section.classList.contains('hero')) {
+          gsap.fromTo(section,
+            { opacity: 0, y: 60 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 1,
+              scrollTrigger: { trigger: section, start: 'top 80%', toggleActions: 'play none none reverse' }
+            }
+          );
+        }
+      });
+
+      // Card animations
+      gsap.utils.toArray('.feature-card, .step-card, .pricing-card, .proof-card, .testimonial-card').forEach((card, i) => {
+        gsap.fromTo(card,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            delay: (i % 3) * 0.1,
+            scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none reverse' }
+          }
+        );
+      });
+
+      // Footer animation
+      gsap.fromTo('footer',
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          scrollTrigger: { trigger: 'footer', start: 'top 90%', toggleActions: 'play none none reverse' }
+        }
+      );
+    });
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = this.getAttribute('href');
+        if (target && target !== '#') { scrollToSection(target); }
+      });
+    });
+  </script>
+
+</body>
+</html>
